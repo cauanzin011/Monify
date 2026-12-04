@@ -8,7 +8,7 @@ formulario.addEventListener("submit", async (evento) => {
     const email = document.querySelector("#email").value
 
     const resultado = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: "http://127.0.0.1:5500/redefinirSenha.html"
+    redirectTo: "https://cauanzin011.github.io/Login-teste/redefinirSenha.html"
 })
 
     const erro = resultado.error
