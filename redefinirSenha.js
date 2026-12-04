@@ -22,6 +22,7 @@ formulario.addEventListener("submit", async (evento) => {
             }else{
                 console.log(dados)
                 window.alert("A senha foi alterada com sucesso!")
+                window.location.href = "index.html"
             }
     }else {
         window.alert("As senhas nao estão iguais")
