@@ -1,0 +1,368 @@
+:root {
+  --verde500: #2ecc7f;
+  --verde600: #22b06b;
+  --verde700: #16804d;
+  --verde50: #eaf9f1;
+  --texto: #14211b;
+  --textoSuave: #3e4a44;
+  --apagado: #66726b;
+  --linha: #e4eae6;
+  --fundo: #f5f7f6;
+  --superficie: #ffffff;
+  --vermelho: #c2413a;
+  --vermelho50: #fdeeee;
+  --sobreDestaque: #14211b;
+  --fonteTitulo: "Outfit", system-ui, sans-serif;
+  --fonteCorpo: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* o tema escuro acompanha o do aparelho, não precisa de JS */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --verde50: #14211a;
+    --verde700: #5fe0a0;
+    --texto: #f2f2f2;
+    --textoSuave: #c7c7c7;
+    --apagado: #8c8c8c;
+    --linha: #262626;
+    --fundo: #0a0a0a;
+    --superficie: #131313;
+    --vermelho: #ff8a80;
+    --vermelho50: #2b1716;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonteCorpo);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--verde600);
+  outline-offset: 2px;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.acesso {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.acessoConteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 32px 20px;
+}
+
+/* logo e nome, usados no painel escuro e em cima do formulário */
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--verde500);
+}
+
+.marcaLogo {
+  width: 36px;
+  aspect-ratio: 468 / 331;
+}
+
+.marcaNome {
+  font-family: var(--fonteTitulo);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--texto);
+}
+
+/* painel da marca: só aparece em tela grande, no celular fica só o formulário */
+.acessoMarca {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 48px;
+  color: #f2f2f2;
+  background:
+    radial-gradient(120% 80% at 0% 100%, rgba(46, 204, 127, 0.18), transparent 60%),
+    #0a0a0a;
+}
+
+.acessoMarca .marcaNome {
+  color: #f2f2f2;
+}
+
+.marcaTitulo {
+  max-width: 14ch;
+  font-family: var(--fonteTitulo);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.marcaDescricao {
+  max-width: 36ch;
+  margin-top: 16px;
+  color: #9aa6a0;
+}
+
+/* as barras seguem a mesma animação do gráfico do painel */
+.marcaGrafico {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 140px;
+}
+
+.marcaGrafico span {
+  flex: 1;
+  height: var(--altura);
+  border-radius: 6px 6px 2px 2px;
+  background: rgba(46, 204, 127, 0.3);
+  transform-origin: bottom;
+  animation: crescer 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.marcaGrafico span:last-child {
+  background: var(--verde500);
+}
+
+.marcaGrafico span:nth-child(2) { animation-delay: 0.07s; }
+.marcaGrafico span:nth-child(3) { animation-delay: 0.14s; }
+.marcaGrafico span:nth-child(4) { animation-delay: 0.21s; }
+.marcaGrafico span:nth-child(5) { animation-delay: 0.28s; }
+.marcaGrafico span:nth-child(6) { animation-delay: 0.35s; }
+.marcaGrafico span:nth-child(7) { animation-delay: 0.42s; }
+
+@keyframes crescer {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.cartaoAcesso {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(100%, 420px);
+  padding: 32px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+}
+
+.cabecalhoAcesso {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cabecalhoAcesso h1 {
+  font-family: var(--fonteTitulo);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.textoApoio {
+  font-size: 0.9375rem;
+  color: var(--apagado);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campoRotuloLinha {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.campoRotulo {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--textoSuave);
+}
+
+.campoEntrada {
+  width: 100%;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  transition: border-color 0.15s;
+}
+
+.campoEntrada::placeholder {
+  color: var(--apagado);
+}
+
+.campoEntrada:focus {
+  border-color: var(--verde600);
+  outline: none;
+}
+
+.campoDica {
+  font-size: 0.8125rem;
+  color: var(--apagado);
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--sobreDestaque);
+  background: var(--verde500);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.botao:hover {
+  background: var(--verde600);
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.linkAcesso {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--verde700);
+}
+
+.linkAcesso:hover {
+  text-decoration: underline;
+}
+
+.rodapeAcesso {
+  font-size: 0.9375rem;
+  color: var(--apagado);
+  text-align: center;
+}
+
+.mensagemForm {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+}
+
+.mensagemForm:empty {
+  display: none;
+}
+
+.mensagemErro {
+  color: var(--vermelho);
+  background: var(--vermelho50);
+}
+
+.mensagemSucesso {
+  color: var(--verde700);
+  background: var(--verde50);
+}
+
+.confirmacao {
+  align-items: center;
+  text-align: center;
+}
+
+.confirmacaoIcone {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  color: var(--verde700);
+  background: var(--verde50);
+  border-radius: 50%;
+}
+
+.confirmacaoIcone svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.confirmacao .cabecalhoAcesso {
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .acesso {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .acessoMarca {
+    display: flex;
+  }
+
+  .logoTopo {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .cartaoAcesso {
+    padding: 24px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

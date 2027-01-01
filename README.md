@@ -1,57 +1,61 @@
-# Login-teste
-Sistema de cadastro, login e recuperação de senha desenvolvido com HTML, CSS, JavaScript e Supabase Auth.
+# Monify
 
-Sistema de Login com Supabase
-Projeto de autenticação desenvolvido com HTML, CSS, JavaScript e Supabase, com o objetivo de aprender e implementar um sistema de cadastro, login e recuperação de senha.
+Dashboard financeiro pessoal feito com HTML, CSS e JavaScript, usando Supabase para autenticação e armazenamento dos dados.
 
-Funcionalidades
-Cadastro de usuários com nome, email e senha.
-Login utilizando email e senha.
-Verificação de credenciais com Supabase Auth.
-Recuperação de senha por email.
-Redefinição de senha.
-Validação de campos obrigatórios.
-Interface com tema escuro e detalhes em roxo.
-Tecnologias utilizadas
-HTML5: estrutura das páginas.
-CSS3: estilização e interface.
-JavaScript: funcionalidades e lógica do sistema.
-Supabase: autenticação e gerenciamento de usuários.
-Estrutura do projeto
-Projeto/
-│
+## Recursos
+
+- Cadastro, login, recuperação e redefinição de senha.
+- Registro de receitas e despesas.
+- Gerenciamento de contas, orçamentos e metas.
+- Visão geral com saldo, movimentações e gráfico mensal.
+- Relatórios por mês com exportação para CSV ou PDF.
+- Calculadora de investimento com opção de rendimento fixo ou baseado no CDI.
+- Preferência de moeda e tema visual.
+
+## Tecnologias
+
+- HTML, CSS e JavaScript com módulos ES.
+- Supabase Auth e Supabase Database.
+- API de séries temporais do Banco Central para consultar o CDI.
+- Google Fonts.
+
+## Configuração do Supabase
+
+1. Crie um projeto no Supabase.
+2. Abra o **SQL Editor** do projeto e execute o conteúdo de [`supabase_schema.sql`](supabase_schema.sql). O script cria as tabelas e habilita políticas de Row Level Security (RLS) para os dados de cada usuário.
+3. Abra `js/supabase.js` e configure a URL do projeto e a chave pública `sb_publishable` (ou a chave pública `anon` do projeto, se esse for o tipo disponibilizado).
+4. No Supabase, abra **Authentication → URL Configuration** e configure a URL pública do site. Inclua também a URL da página `novaSenha.html` na lista de redirecionamentos permitidos para recuperação de senha.
+5. Se a URL de publicação for diferente da configurada atualmente em `js/recuperarSenha.js`, atualize o `redirectTo` para apontar para a página `novaSenha.html` do seu site.
+
+## Executar localmente
+
+Como o projeto usa módulos JavaScript, abra a pasta por um servidor HTTP local, como a extensão **Live Server** do Visual Studio Code. Inicie o servidor na raiz do projeto e abra a página `index.html` pelo endereço local que ele fornecer. Abrir o HTML diretamente como arquivo (`file://`) pode impedir que os módulos e as chamadas ao Supabase funcionem.
+
+## Publicar no GitHub Pages
+
+1. Envie os arquivos do projeto para um repositório GitHub.
+2. Nas configurações do repositório, habilite **GitHub Pages** e escolha a branch e a pasta que contêm os arquivos do site.
+3. Confirme que a URL pública do site e o redirecionamento de recuperação de senha estão cadastrados no Supabase.
+4. Abra o site publicado e teste cadastro, login, gravação de dados e recuperação de senha.
+
+## Segurança
+
+- A chave `sb_publishable` usada pelo navegador é pública por definição. Ela não substitui as políticas RLS: mantenha as tabelas protegidas e as políticas por usuário habilitadas.
+- Nunca publique uma chave `service_role`, uma chave `sb_secret`, senha do banco, token privado ou chave de um serviço de e-mail/IA.
+- Não coloque credenciais privadas em HTML, JavaScript do navegador, README, capturas de tela ou histórico do Git.
+- Antes de publicar, confira os arquivos staged no Git e verifique que nenhum arquivo `.env`, exportação com dados pessoais ou backup do banco será enviado.
+
+## Estrutura principal
+
+```text
+.
+├── dashboard.html
+├── dashboard.css
 ├── index.html
-├── style.css
-├── login.js
-│
-├── cadastro.html
-├── cadastro.css
-├── cadastro.js
-│
-├── esqueciSenha.html
-├── esqueciSenha.css
-├── esqueciSenha.js
-│
-├── redefinirSenha.html
-├── redefinirSenha.css
-├── redefinirSenha.js
-│
-├── loginConcluido.html
-├── loginConcluido.css
-│
-└── supabase.js
-Configuração
-Crie um projeto no Supabase.
-Configure o provedor de autenticação por email.
-Configure as URLs de redirecionamento para a recuperação de senha.
-Configure a URL do projeto e a chave publicável no arquivo supabase.js.
-Execute o projeto utilizando uma extensão como Live Server no VS Code.
-Segurança
-A autenticação é gerenciada pelo Supabase Auth, que realiza o gerenciamento das credenciais dos usuários.
-
-A chave publicável pode ser utilizada no frontend. Chaves secretas e service_role nunca devem ser expostas no código público.
-
-Objetivo do projeto
-Este projeto foi desenvolvido como parte do meu aprendizado em desenvolvimento web, com foco em JavaScript, módulos, operações assíncronas, autenticação e integração com serviços externos.
-
-Desenvolvido como projeto de estudo.
+├── criarConta.html
+├── recuperarSenha.html
+├── novaSenha.html
+├── imagens/
+├── js/
+└── supabase_schema.sql
+```

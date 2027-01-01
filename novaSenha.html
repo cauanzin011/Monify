@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova senha | Monify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="logoMarca" viewBox="228 158 468 331">
+      <path fill="currentColor" d="M228 300C228 265 252 240 287 240C305 240 315 247 322 252L393 300L345 333C334 341 329 353 329 368V480Q329 489 320 489H283C250 489 228 465 228 440Z"/>
+      <path fill="currentColor" d="M418 345C418 322 428 301 447 288L632 165C660 147 696 163 696 195V435C696 465 672 489 640 489H601Q591 489 591 479V299L540 333C523 345 514 355 514 372V480Q514 489 505 489H428Q418 489 418 480Z"/>
+    </symbol>
+  </svg>
+
+  <div class="acesso">
+    <aside class="acessoMarca">
+      <a class="marca" href="index.html" aria-label="Monify">
+        <svg class="marcaLogo" aria-hidden="true"><use href="#logoMarca"/></svg>
+        <span class="marcaNome">Monify</span>
+      </a>
+      <div>
+        <p class="marcaTitulo">Seu dinheiro, do jeito que você entende.</p>
+        <p class="marcaDescricao">Entradas, saídas, metas e orçamentos num lugar só, sem complicação.</p>
+      </div>
+      <div class="marcaGrafico" aria-hidden="true">
+        <span style="--altura:38%"></span>
+        <span style="--altura:52%"></span>
+        <span style="--altura:44%"></span>
+        <span style="--altura:68%"></span>
+        <span style="--altura:58%"></span>
+        <span style="--altura:80%"></span>
+        <span style="--altura:96%"></span>
+      </div>
+    </aside>
+
+    <main class="acessoConteudo">
+      <a class="marca logoTopo" href="index.html" aria-label="Monify">
+        <svg class="marcaLogo" aria-hidden="true"><use href="#logoMarca"/></svg>
+        <span class="marcaNome">Monify</span>
+      </a>
+      <form class="cartaoAcesso">
+        <div class="cabecalhoAcesso">
+          <h1>Crie uma nova senha</h1>
+          <p class="textoApoio">Escolha uma senha nova para voltar a acessar a sua conta.</p>
+        </div>
+        <div class="campo">
+          <label class="campoRotulo" for="senha">Nova senha</label>
+          <input class="campoEntrada" type="password" id="senha" placeholder="Digite a nova senha" autocomplete="new-password" minlength="6" required>
+        </div>
+        <div class="campo">
+          <label class="campoRotulo" for="confirmarSenha">Confirmar nova senha</label>
+          <input class="campoEntrada" type="password" id="confirmarSenha" placeholder="Repita a nova senha" autocomplete="new-password" minlength="6" required>
+        </div>
+        <p class="mensagemForm" id="mensagem" role="alert"></p>
+        <button class="botao" type="submit">Salvar nova senha</button>
+        <p class="rodapeAcesso"><a class="linkAcesso" href="index.html">Voltar para o login</a></p>
+      </form>
+    </main>
+  </div>
+
+  <script type="module" src="./js/novaSenha.js"></script>
+</body>
+</html>

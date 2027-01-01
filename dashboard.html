@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monify | Visão geral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <svg class="spriteIcones" aria-hidden="true">
+    <symbol id="logoMarca" viewBox="228 158 468 331">
+      <path fill="currentColor" d="M228 300C228 265 252 240 287 240C305 240 315 247 322 252L393 300L345 333C334 341 329 353 329 368V480Q329 489 320 489H283C250 489 228 465 228 440Z"/>
+      <path fill="currentColor" d="M418 345C418 322 428 301 447 288L632 165C660 147 696 163 696 195V435C696 465 672 489 640 489H601Q591 489 591 479V299L540 333C523 345 514 355 514 372V480Q514 489 505 489H428Q418 489 418 480Z"/>
+    </symbol>
+    <symbol id="iInicio" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
+    <symbol id="iTransacoes" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 12 4 4-4 4"/><path d="M21 16H7"/></symbol>
+    <symbol id="iContas" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4z"/></symbol>
+    <symbol id="iOrcamentos" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+    <symbol id="iMetas" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="iCalculadora" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
+    <symbol id="iRelatorios" viewBox="0 0 24 24"><path d="M5 20v-9"/><path d="M12 20V5"/><path d="M19 20v-6"/></symbol>
+    <symbol id="iConfiguracoes" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="iSair" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m16 8 4 4-4 4"/><path d="M20 12H9"/></symbol>
+    <symbol id="iBusca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="iMais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="iMenu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="iSobe" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="iDesce" viewBox="0 0 24 24"><path d="M17 7 7 17"/><path d="M16 17H7V8"/></symbol>
+    <symbol id="iLua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+    <symbol id="iSol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+    <symbol id="iFechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="iBaixar" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M5 20h14"/></symbol>
+    <symbol id="iLixeira" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+  </svg>
+
+  <input type="checkbox" id="menuLateral" class="estadoMenu" aria-label="Expandir menu lateral">
+
+  <aside class="barraLateral" aria-label="Menu principal">
+    <header class="barraLateralTopo">
+      <a class="marca" href="#" aria-label="Monify, página inicial">
+        <svg class="marcaLogo" aria-hidden="true"><use href="#logoMarca"/></svg>
+        <span class="marcaNome">Monify</span>
+      </a>
+      <label class="botaoMenu" for="menuLateral" title="Expandir ou recolher menu">
+        <svg class="icone" aria-hidden="true"><use href="#iMenu"/></svg>
+      </label>
+    </header>
+
+    <nav class="navegacao">
+      <section class="grupoNavegacao">
+        <h2 class="tituloGrupo">Início</h2>
+        <ul>
+          <li>
+            <a class="linkNavegacao ativo" href="#" aria-current="page" id="botaoInicio" title="Início">
+              <svg class="icone" aria-hidden="true"><use href="#iInicio"/></svg>
+              <span class="rotuloNavegacao">Início</span>
+            </a>
+          </li>
+          <li>
+            <a class="linkNavegacao" href="#" id="botaoTransacoes" title="Transações">
+              <svg class="icone" aria-hidden="true"><use href="#iTransacoes"/></svg>
+              <span class="rotuloNavegacao">Transações</span>
+            </a>
+          </li>
+          <li>
+            <a class="linkNavegacao" href="#" id="botaoContas" title="Contas">
+              <svg class="icone" aria-hidden="true"><use href="#iContas"/></svg>
+              <span class="rotuloNavegacao">Contas</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="grupoNavegacao">
+        <h2 class="tituloGrupo">Planejamento</h2>
+        <ul>
+          <li>
+            <a class="linkNavegacao" href="#" id="botaoOrcamentos" title="Orçamentos">
+              <svg class="icone" aria-hidden="true"><use href="#iOrcamentos"/></svg>
+              <span class="rotuloNavegacao">Orçamentos</span>
+            </a>
+          </li>
+          <li>
+            <a class="linkNavegacao" href="#" id="botaoMetas" title="Metas">
+              <svg class="icone" aria-hidden="true"><use href="#iMetas"/></svg>
+              <span class="rotuloNavegacao">Metas</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="grupoNavegacao">
+        <h2 class="tituloGrupo">Ferramentas</h2>
+        <ul>
+          <li>
+            <a class="linkNavegacao" href="#" id="botaoCalculadora" title="Calculadora">
+              <svg class="icone" aria-hidden="true"><use href="#iCalculadora"/></svg>
+              <span class="rotuloNavegacao">Calculadora</span>
+            </a>
+          </li>
+          <li>
+            <a class="linkNavegacao" href="#" id="botaoRelatorios" title="Relatórios">
+              <svg class="icone" aria-hidden="true"><use href="#iRelatorios"/></svg>
+              <span class="rotuloNavegacao">Relatórios</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="grupoNavegacao">
+        <h2 class="tituloGrupo">Conta</h2>
+        <ul>
+          <li>
+            <a class="linkNavegacao" href="#" id="botaoConfiguracoes" title="Configurações">
+              <svg class="icone" aria-hidden="true"><use href="#iConfiguracoes"/></svg>
+              <span class="rotuloNavegacao">Configurações</span>
+            </a>
+          </li>
+          <li>
+            <a class="linkNavegacao linkSair" href="#" id="botaoSair" title="Sair">
+              <svg class="icone" aria-hidden="true"><use href="#iSair"/></svg>
+              <span class="rotuloNavegacao">Sair</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </nav>
+  </aside>
+
+  <label class="fundoMenu" for="menuLateral" aria-hidden="true"></label>
+
+  <div class="estrutura">
+    <div class="pagina">
+
+      <main class="paineis">
+        <section class="painel painelInicio" id="painelInicio">
+          <header class="topo">
+            <div>
+              <h1 class="topoTitulo">Visão geral</h1>
+              <p class="topoData">Dezembro de 2026</p>
+            </div>
+          </header>
+          <div class="grade">
+            <section class="cartao cartaoResumo" aria-labelledby="tSaldo">
+              <div class="resumoSaldo">
+                <h2 class="cartaoTitulo" id="tSaldo">Saldo total</h2>
+                <p class="saldo" id="saldoTotal">R$ 0,00</p>
+                <dl class="resumo">
+                  <div>
+                    <dt>Receitas</dt>
+                    <dd id="receitas">R$ 0,00</dd>
+                  </div>
+                  <div>
+                    <dt>Despesas</dt>
+                    <dd id="despesas">R$ 0,00</dd>
+                  </div>
+                  <div>
+                    <dt>Economia</dt>
+                    <dd id="economia">R$ 0,00</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="resumoGrafico">
+                <header class="cartaoTopo">
+                  <h2 class="cartaoTitulo">Receitas e despesas</h2>
+                  <ul class="legenda">
+                    <li class="itemLegenda itemLegendaReceita">Receitas</li>
+                    <li class="itemLegenda itemLegendaDespesa">Despesas</li>
+                  </ul>
+                </header>
+                <div class="grafico" id="graficoMensal" role="img" aria-label="Receitas e despesas por mês"></div>
+                <p class="vazio">Sem dados ainda. Adicione uma transação para ver o gráfico.</p>
+              </div>
+            </section>
+
+            <section class="cartao cartaoTransacoes" aria-labelledby="tTransacoes">
+              <header class="cartaoTopo">
+                <h2 class="cartaoTitulo" id="tTransacoes">Transações recentes</h2>
+                <a class="cartaoLink" data-painel="Transacoes" href="#">Ver todas</a>
+              </header>
+              <ul class="lista" id="listaTransacoes"></ul>
+              <p class="vazio">Nenhuma transação ainda. Use “Nova transação” para registrar a primeira.</p>
+            </section>
+
+            <section class="cartao cartaoContas" aria-labelledby="tContas">
+              <header class="cartaoTopo">
+                <h2 class="cartaoTitulo" id="tContas">Contas</h2>
+                <a class="cartaoLink" data-painel="Contas" href="#">Gerenciar</a>
+              </header>
+              <ul class="lista" id="listaContas"></ul>
+              <p class="vazio">Nenhuma conta cadastrada. Adicione sua conta corrente, poupança ou cartão.</p>
+            </section>
+
+            <section class="cartao cartaoOrcamentos" aria-labelledby="tOrcamentos">
+              <header class="cartaoTopo">
+                <h2 class="cartaoTitulo" id="tOrcamentos">Orçamentos do mês</h2>
+                <a class="cartaoLink" data-painel="Orcamentos" href="#">Ver todos</a>
+              </header>
+              <ul class="medidores" id="listaOrcamentos"></ul>
+              <p class="vazio">Nenhum orçamento definido. Crie limites por categoria para acompanhar seus gastos.</p>
+            </section>
+
+            <section class="cartao cartaoMetas" aria-labelledby="tMetas">
+              <header class="cartaoTopo">
+                <h2 class="cartaoTitulo" id="tMetas">Metas</h2>
+                <a class="cartaoLink" data-painel="Metas" href="#">Ver todas</a>
+              </header>
+              <ul class="medidores" id="listaMetas"></ul>
+              <p class="vazio">Nenhuma meta ainda. Defina um objetivo e acompanhe o progresso aqui.</p>
+            </section>
+        
+          </div>
+        </section>
+
+        <section class="painel" id="painelTransacoes">
+          <header class="topo">
+            <div>
+              <h1 class="topoTitulo">Transações</h1>
+              <p class="topoData">Dezembro de 2026</p>
+            </div>
+            <div class="topoAcoes">
+              <div class="pesquisa">
+                <label class="somenteLeitor" for="buscaTransacoes">Buscar transações</label>
+                <svg class="icone" aria-hidden="true"><use href="#iBusca"/></svg>
+                <input id="buscaTransacoes" type="search" placeholder="Buscar transações" autocomplete="off">
+                <div class="painelPesquisa" id="painelPesquisaTransacoes">
+                  <ul class="resultadosLista" id="listaResultadosTransacoes"></ul>
+                  <p class="resultadosVazio">Nenhum resultado encontrado.</p>
+                </div>
+              </div>
+              <button class="botao" type="button" id="botaoNovaTransacao">
+                <svg class="icone" aria-hidden="true"><use href="#iMais"/></svg>
+                <span class="botaoTexto">Nova transação</span>
+              </button>
+            </div>
+          </header>
+          <div class="cartao">
+            <header class="cartaoTopo">
+              <h2 class="cartaoTitulo">Todas as transações</h2>
+            </header>
+            <ul class="lista" id="listaTodasTransacoes"></ul>
+            <p class="vazio">Nenhuma transação registrada. Use “Nova transação” para começar.</p>
+          </div>
+        </section>
+
+        <section class="painel" id="painelContas">
+          <header class="topo">
+            <div>
+              <h1 class="topoTitulo">Contas</h1>
+              <p class="topoData">Dezembro de 2026</p>
+            </div>
+            <div class="topoAcoes">
+              <div class="pesquisa">
+                <label class="somenteLeitor" for="buscaContas">Buscar contas</label>
+                <svg class="icone" aria-hidden="true"><use href="#iBusca"/></svg>
+                <input id="buscaContas" type="search" placeholder="Buscar contas" autocomplete="off">
+                <div class="painelPesquisa" id="painelPesquisaContas">
+                  <ul class="resultadosLista" id="listaResultadosContas"></ul>
+                  <p class="resultadosVazio">Nenhum resultado encontrado.</p>
+                </div>
+              </div>
+              <button class="botao" type="button" id="botaoNovaConta">
+                <svg class="icone" aria-hidden="true"><use href="#iMais"/></svg>
+                <span class="botaoTexto">Nova conta</span>
+              </button>
+            </div>
+          </header>
+          <div class="cartao">
+            <header class="cartaoTopo">
+              <h2 class="cartaoTitulo">Suas contas</h2>
+            </header>
+            <ul class="lista" id="listaTodasContas"></ul>
+            <p class="vazio">Nenhuma conta cadastrada ainda.</p>
+          </div>
+        </section>
+
+        <section class="painel" id="painelOrcamentos">
+          <header class="topo">
+            <div>
+              <h1 class="topoTitulo">Orçamentos</h1>
+              <p class="topoData">Dezembro de 2026</p>
+            </div>
+            <div class="topoAcoes">
+              <div class="pesquisa">
+                <label class="somenteLeitor" for="buscaOrcamentos">Buscar orçamentos</label>
+                <svg class="icone" aria-hidden="true"><use href="#iBusca"/></svg>
+                <input id="buscaOrcamentos" type="search" placeholder="Buscar orçamentos" autocomplete="off">
+                <div class="painelPesquisa" id="painelPesquisaOrcamentos">
+                  <ul class="resultadosLista" id="listaResultadosOrcamentos"></ul>
+                  <p class="resultadosVazio">Nenhum resultado encontrado.</p>
+                </div>
+              </div>
+              <button class="botao" type="button" id="botaoNovoOrcamento">
+                <svg class="icone" aria-hidden="true"><use href="#iMais"/></svg>
+                <span class="botaoTexto">Novo orçamento</span>
+              </button>
+            </div>
+          </header>
+          <div class="cartao">
+            <header class="cartaoTopo">
+              <h2 class="cartaoTitulo">Orçamentos do mês</h2>
+            </header>
+            <ul class="medidores" id="listaTodosOrcamentos"></ul>
+            <p class="vazio">Nenhum orçamento definido ainda.</p>
+          </div>
+        </section>
+
+        <section class="painel" id="painelMetas">
+          <header class="topo">
+            <div>
+              <h1 class="topoTitulo">Metas</h1>
+              <p class="topoData">Dezembro de 2026</p>
+            </div>
+            <div class="topoAcoes">
+              <div class="pesquisa">
+                <label class="somenteLeitor" for="buscaMetas">Buscar metas</label>
+                <svg class="icone" aria-hidden="true"><use href="#iBusca"/></svg>
+                <input id="buscaMetas" type="search" placeholder="Buscar metas" autocomplete="off">
+                <div class="painelPesquisa" id="painelPesquisaMetas">
+                  <ul class="resultadosLista" id="listaResultadosMetas"></ul>
+                  <p class="resultadosVazio">Nenhum resultado encontrado.</p>
+                </div>
+              </div>
+              <button class="botao" type="button" id="botaoNovaMeta">
+                <svg class="icone" aria-hidden="true"><use href="#iMais"/></svg>
+                <span class="botaoTexto">Nova meta</span>
+              </button>
+            </div>
+          </header>
+          <div class="cartao">
+            <header class="cartaoTopo">
+              <h2 class="cartaoTitulo">Suas metas</h2>
+            </header>
+            <ul class="medidores" id="listaTodasMetas"></ul>
+            <p class="vazio">Nenhuma meta criada ainda.</p>
+          </div>
+        </section>
+
+        <section class="painel" id="painelCalculadora">
+          <header class="topo">
+            <div>
+              <h1 class="topoTitulo">Calculadora</h1>
+              <p class="topoData">Dezembro de 2026</p>
+            </div>
+          </header>
+          <div class="painelColunas">
+            <form class="cartao formulario" id="formularioCalculadora">
+              <header class="cartaoTopo">
+                <h2 class="cartaoTitulo">Simulador de investimento</h2>
+              </header>
+              <div class="campo">
+                <label class="campoRotulo" for="calcInicial">Valor inicial (R$)</label>
+                <input class="campoEntrada" id="calcInicial" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+              </div>
+              <div class="campo">
+                <label class="campoRotulo" for="calcAporte">Aporte mensal (R$)</label>
+                <input class="campoEntrada" id="calcAporte" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+              </div>
+              <div class="campo">
+                <span class="campoRotulo" id="rotuloTipoRendimento">Tipo de rendimento</span>
+                <div class="alternador" role="radiogroup" aria-labelledby="rotuloTipoRendimento">
+                  <input type="radio" name="tipoRendimento" id="rendimentoFixo" value="fixo" checked>
+                  <label for="rendimentoFixo">Taxa fixa</label>
+                  <input type="radio" name="tipoRendimento" id="rendimentoCdi" value="cdi">
+                  <label for="rendimentoCdi">% do CDI</label>
+                </div>
+              </div>
+              <div class="campo grupoRendimentoFixo">
+                <label class="campoRotulo" for="calcTaxa">Taxa ao mês (%)</label>
+                <input class="campoEntrada" id="calcTaxa" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+              </div>
+              <div class="grupoRendimentoCdi">
+                <div class="camposLinha">
+                  <div class="campo">
+                    <label class="campoRotulo" for="calcCdi">CDI atual (% ao ano)</label>
+                    <input class="campoEntrada" id="calcCdi" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+                  </div>
+                  <div class="campo">
+                    <label class="campoRotulo" for="calcPercentualCdi">% do CDI</label>
+                    <input class="campoEntrada" id="calcPercentualCdi" type="number" min="0" step="0.01" inputmode="decimal" placeholder="100">
+                  </div>
+                </div>
+                <p class="campoDica" id="campoDica">Consulte o CDI atual no site da B3 ou do Banco Central.</p>
+              </div>
+              <div class="campo">
+                <label class="campoRotulo" for="calcMeses">Prazo (meses)</label>
+                <input class="campoEntrada" id="calcMeses" type="number" min="1" step="1" inputmode="numeric" placeholder="12">
+              </div>
+              <div class="acoesFormulario">
+                <button class="botao" type="submit">Calcular</button>
+              </div>
+            </form>
+            <div class="cartao">
+              <header class="cartaoTopo">
+                <h2 class="cartaoTitulo">Resultado</h2>
+              </header>
+              <p class="saldo" id="resultadoTotal">R$ 0,00</p>
+              <dl class="resumo">
+                <div><dt>Total investido</dt><dd id="resultadoInvestido">R$ 0,00</dd></div>
+                <div><dt>Juros ganhos</dt><dd id="resultadoJuros">R$ 0,00</dd></div>
+              </dl>
+              <p class="campoDica">Valores brutos, antes de impostos.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="painel" id="painelRelatorios">
+          <header class="topo">
+            <div>
+              <h1 class="topoTitulo">Relatórios</h1>
+              <p class="topoData" id="periodoRelatorioTexto"></p>
+            </div>
+            <div class="topoAcoes">
+              <div class="campo campoPeriodoRelatorio">
+                <label class="somenteLeitor" for="periodoRelatorio">Escolher mês do relatório</label>
+                <input class="campoEntrada" id="periodoRelatorio" type="month">
+              </div>
+              <button class="botao" type="button" id="botaoExportarRelatorio">
+                <svg class="icone" aria-hidden="true"><use href="#iBaixar"/></svg>
+                <span class="botaoTexto">Exportar relatório</span>
+              </button>
+            </div>
+          </header>
+          <div class="painelColunas">
+            <div class="cartao">
+              <header class="cartaoTopo">
+                <h2 class="cartaoTitulo">Resumo do mês</h2>
+              </header>
+              <dl class="resumo resumoRelatorio">
+                <div><dt>Receitas</dt><dd id="relatorioReceitas">R$ 0,00</dd></div>
+                <div><dt>Despesas</dt><dd id="relatorioDespesas">R$ 0,00</dd></div>
+                <div><dt>Resultado</dt><dd id="relatorioResultado">R$ 0,00</dd></div>
+              </dl>
+            </div>
+            <div class="cartao">
+              <header class="cartaoTopo">
+                <h2 class="cartaoTitulo">Despesas por categoria</h2>
+              </header>
+              <ul class="medidores" id="listaCategorias"></ul>
+              <p class="vazio">Sem despesas neste mês.</p>
+            </div>
+            <div class="cartao">
+              <header class="cartaoTopo">
+                <h2 class="cartaoTitulo">Detalhes do período</h2>
+              </header>
+              <dl class="resumo">
+                <div><dt>Maior despesa</dt><dd id="maiorDespesa">—</dd></div>
+                <div><dt>Média por despesa</dt><dd id="mediaGastos">R$ 0,00</dd></div>
+                <div><dt>Transações</dt><dd id="totalTransacoes">0</dd></div>
+              </dl>
+            </div>
+            <div class="cartao cartaoTransacoesRelatorio">
+              <header class="cartaoTopo">
+                <h2 class="cartaoTitulo">Transações do mês</h2>
+              </header>
+              <ul class="lista" id="listaTransacoesRelatorio"></ul>
+              <p class="vazio">Nenhuma transação neste mês.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="painel" id="painelConfiguracoes">
+          <header class="topo">
+            <div>
+              <h1 class="topoTitulo">Configurações</h1>
+              <p class="topoData">Dezembro de 2026</p>
+            </div>
+          </header>
+          <div class="painelColunas">
+            <form class="cartao formulario" id="formularioPerfil">
+              <header class="cartaoTopo">
+                <h2 class="cartaoTitulo">Perfil</h2>
+              </header>
+              <div class="campo">
+                <label class="campoRotulo" for="confNome">Nome</label>
+                <input class="campoEntrada" id="confNome" type="text" autocomplete="name">
+              </div>
+              <div class="campo">
+                <label class="campoRotulo" for="confEmail">E-mail</label>
+                <input class="campoEntrada" id="confEmail" type="email" autocomplete="email">
+              </div>
+              <div class="acoesFormulario">
+                <button class="botao" type="submit">Salvar</button>
+              </div>
+            </form>
+            <form class="cartao formulario" id="formularioPreferencias">
+              <header class="cartaoTopo">
+                <h2 class="cartaoTitulo">Preferências</h2>
+              </header>
+              <div class="campo">
+                <label class="campoRotulo" for="confMoeda">Moeda de exibição</label>
+                <select class="campoEntrada" id="confMoeda">
+                  <option value="BRL">Real (R$)</option>
+                  <option value="USD">Dólar (US$)</option>
+                  <option value="EUR">Euro (€)</option>
+                </select>
+              </div>
+              <p class="textoApoio">A preferência troca o símbolo e a formatação; os valores não são convertidos entre moedas.</p>
+              <div class="acoesFormulario">
+                <button class="botao" type="submit">Salvar</button>
+              </div>
+            </form>
+            <div class="cartao formulario">
+              <header class="cartaoTopo">
+                <h2 class="cartaoTitulo">Aparência</h2>
+              </header>
+              <div class="conta">
+                <div>
+                  <p class="contaNome">Modo escuro</p>
+                  <p class="contaInfo">Alterna as cores do site entre claro e escuro</p>
+                </div>
+                <button class="botaoIcone" type="button" id="botaoTema" aria-label="Alternar modo escuro">
+                  <svg class="icone iconeLua" aria-hidden="true"><use href="#iLua"/></svg>
+                  <svg class="icone iconeSol" aria-hidden="true"><use href="#iSol"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="cartao formulario">
+              <header class="cartaoTopo">
+                <h2 class="cartaoTitulo">Dados</h2>
+              </header>
+              <p class="textoApoio">Apaga permanentemente transações, contas, orçamentos e metas da sua conta.</p>
+              <div class="acoesFormulario">
+                <button class="botao botaoPerigo" type="button" id="botaoLimparDados">Limpar dados</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="modalFundo" id="painelNovaTransacao" role="dialog" aria-modal="true" aria-labelledby="tNovaTransacao">
+    <form class="modal formulario" id="formularioTransacao">
+      <header class="modalTopo">
+        <h2 class="modalTitulo" id="tNovaTransacao">Nova transação</h2>
+        <button class="botaoIcone" type="button" id="fecharTransacao" aria-label="Fechar">
+          <svg class="icone" aria-hidden="true"><use href="#iFechar"/></svg>
+        </button>
+      </header>
+      <div class="alternador" role="radiogroup" aria-label="Tipo da transação">
+        <input type="radio" name="inputTransacao" id="tipoDespesa" value="despesa" checked>
+        <label for="tipoDespesa">Despesa</label>
+        <input type="radio" name="inputTransacao" id="tipoReceita" value="receita">
+        <label for="tipoReceita">Receita</label>
+      </div>
+      <div class="campo">
+        <label class="campoRotulo" for="campoDescricao">Descrição</label>
+        <input class="campoEntrada" name="inputDescricao" id="campoDescricao" type="text" required="" placeholder="Ex.: Supermercado">
+      </div>
+      <div class="camposLinha">
+        <div class="campo">
+          <label class="campoRotulo" for="campoValor">Valor (R$)</label>
+          <input class="campoEntrada" name="inputValor" id="campoValor" type="number" required="" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+        </div>
+        <div class="campo">
+          <label class="campoRotulo" for="campoData">Data</label>
+          <input class="campoEntrada" name="inputData" id="campoData" type="date" required="">
+        </div>
+      </div>
+      <div class="campo">
+        <label class="campoRotulo" for="campoCategoria">Categoria</label>
+        <select class="campoEntrada" name="inputCategoria" id="campoCategoria">
+          <option>Alimentação</option>
+          <option>Moradia</option>
+          <option>Transporte</option>
+          <option>Lazer</option>
+          <option>Saúde</option>
+          <option>Educação</option>
+          <option>Salário</option>
+          <option>Outros</option>
+        </select>
+      </div>
+      <div class="acoesFormulario">
+        <button class="botaoSecundario" type="button" id="cancelarTransacao">Cancelar</button>
+        <button class="botao" type="submit">Salvar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modalFundo" id="painelSair" role="dialog" aria-modal="true" aria-labelledby="tSair">
+    <div class="modal modalPequeno">
+      <h2 class="modalTitulo" id="tSair">Sair do Monify?</h2>
+      <p class="textoApoio">Você precisará entrar novamente para acessar sua conta.</p>
+      <div class="acoesFormulario">
+        <button class="botaoSecundario" type="button" id="cancelarSair">Cancelar</button>
+        <button class="botao botaoPerigo" type="button" id="confirmarSair">Sair</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modalFundo" id="painelNovaConta" role="dialog" aria-modal="true" aria-labelledby="tNovaConta">
+    <form class="modal formulario" id="formularioConta">
+      <header class="modalTopo">
+        <h2 class="modalTitulo" id="tNovaConta">Nova conta</h2>
+        <button class="botaoIcone" type="button" id="fecharConta" aria-label="Fechar">
+          <svg class="icone" aria-hidden="true"><use href="#iFechar"/></svg>
+        </button>
+      </header>
+      <div class="campo">
+        <label class="campoRotulo" for="campoNomeConta">Nome da conta</label>
+        <input class="campoEntrada" id="campoNomeConta" type="text" required="" placeholder="Ex.: Conta corrente">
+      </div>
+      <div class="campo">
+        <label class="campoRotulo" for="campoTipoConta">Tipo</label>
+        <select class="campoEntrada" id="campoTipoConta">
+          <option>Conta corrente</option>
+          <option>Poupança</option>
+          <option>Investimentos</option>
+          <option>Cartão de crédito</option>
+          <option>Dinheiro</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label class="campoRotulo" for="campoSaldoConta">Saldo atual (R$)</label>
+        <input class="campoEntrada" id="campoSaldoConta" type="number" required="" step="0.01" inputmode="decimal" placeholder="0,00">
+      </div>
+      <div class="acoesFormulario">
+        <button class="botaoSecundario" type="button" id="cancelarConta">Cancelar</button>
+        <button class="botao" type="submit">Salvar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modalFundo" id="painelNovoOrcamento" role="dialog" aria-modal="true" aria-labelledby="tNovoOrcamento">
+    <form class="modal formulario" id="formularioOrcamento">
+      <header class="modalTopo">
+        <h2 class="modalTitulo" id="tNovoOrcamento">Novo orçamento</h2>
+        <button class="botaoIcone" type="button" id="fecharOrcamento" aria-label="Fechar">
+          <svg class="icone" aria-hidden="true"><use href="#iFechar"/></svg>
+        </button>
+      </header>
+      <div class="campo">
+        <label class="campoRotulo" for="campoCategoriaOrcamento">Categoria</label>
+        <select class="campoEntrada" id="campoCategoriaOrcamento">
+          <option>Alimentação</option>
+          <option>Moradia</option>
+          <option>Transporte</option>
+          <option>Lazer</option>
+          <option>Saúde</option>
+          <option>Educação</option>
+          <option>Outros</option>
+        </select>
+      </div>
+      <div class="camposLinha">
+        <div class="campo">
+          <label class="campoRotulo" for="campoLimiteOrcamento">Limite mensal (R$)</label>
+          <input class="campoEntrada" id="campoLimiteOrcamento" type="number" required="" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+        </div>
+        <div class="campo">
+          <label class="campoRotulo" for="campoAlertaOrcamento">Alertar em (%)</label>
+          <input class="campoEntrada" id="campoAlertaOrcamento" type="number" min="1" max="100" value="90">
+        </div>
+      </div>
+      <div class="acoesFormulario">
+        <button class="botaoSecundario" type="button" id="cancelarOrcamento">Cancelar</button>
+        <button class="botao" type="submit">Salvar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modalFundo" id="painelNovaMeta" role="dialog" aria-modal="true" aria-labelledby="tNovaMeta">
+    <form class="modal formulario" id="formularioMeta">
+      <header class="modalTopo">
+        <h2 class="modalTitulo" id="tNovaMeta">Nova meta</h2>
+        <button class="botaoIcone" type="button" id="fecharMeta" aria-label="Fechar">
+          <svg class="icone" aria-hidden="true"><use href="#iFechar"/></svg>
+        </button>
+      </header>
+      <div class="campo">
+        <label class="campoRotulo" for="campoNomeMeta">Nome da meta</label>
+        <input class="campoEntrada" id="campoNomeMeta" type="text" required="" placeholder="Ex.: Viagem">
+      </div>
+      <div class="camposLinha">
+        <div class="campo">
+          <label class="campoRotulo" for="campoAlvoMeta">Valor alvo (R$)</label>
+          <input class="campoEntrada" id="campoAlvoMeta" type="number" required="" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+        </div>
+        <div class="campo">
+          <label class="campoRotulo" for="campoGuardadoMeta">Já guardado (R$)</label>
+          <input class="campoEntrada" id="campoGuardadoMeta" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+        </div>
+      </div>
+      <div class="campo">
+        <label class="campoRotulo" for="campoPrazoMeta">Prazo</label>
+        <input class="campoEntrada" id="campoPrazoMeta" type="date">
+      </div>
+      <div class="acoesFormulario">
+        <button class="botaoSecundario" type="button" id="cancelarMeta">Cancelar</button>
+        <button class="botao" type="submit">Salvar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modalFundo" id="painelExportarRelatorio" role="dialog" aria-modal="true" aria-labelledby="tExportarRelatorio">
+    <form class="modal formulario" id="formularioRelatorio">
+      <header class="modalTopo">
+        <h2 class="modalTitulo" id="tExportarRelatorio">Exportar relatório</h2>
+        <button class="botaoIcone" type="button" id="fecharRelatorio" aria-label="Fechar">
+          <svg class="icone" aria-hidden="true"><use href="#iFechar"/></svg>
+        </button>
+      </header>
+      <div class="campo">
+        <label class="campoRotulo" for="campoFormatoRelatorio">Formato do arquivo</label>
+        <select class="campoEntrada" id="campoFormatoRelatorio">
+          <option value="csv">CSV (Excel e planilhas)</option>
+          <option value="pdf">PDF para impressão</option>
+        </select>
+      </div>
+      <div class="acoesFormulario">
+        <button class="botaoSecundario" type="button" id="cancelarRelatorio">Cancelar</button>
+        <button class="botao" type="submit">Exportar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="mensagensDashboard" id="mensagensDashboard" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/script.js"></script>
+</body>
+</html>
