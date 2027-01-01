@@ -1,4 +1,4 @@
-# Monify
+Monify
 
 Dashboard financeiro pessoal feito com HTML, CSS e JavaScript, usando Supabase para autenticação e armazenamento dos dados.
 
