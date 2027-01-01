@@ -1,61 +1,51 @@
 Monify
 
-Dashboard financeiro pessoal feito com HTML, CSS e JavaScript, usando Supabase para autenticação e armazenamento dos dados.
+O Monify é um dashboard financeiro pessoal para organizar movimentações e acompanhar os hábitos de gasto em um só lugar. A interface foi desenvolvida com HTML, CSS e JavaScript; autenticação e dados ficam no Supabase.
 
-## Recursos
+## O que o projeto oferece
 
-- Cadastro, login, recuperação e redefinição de senha.
-- Registro de receitas e despesas.
-- Gerenciamento de contas, orçamentos e metas.
-- Visão geral com saldo, movimentações e gráfico mensal.
-- Relatórios por mês com exportação para CSV ou PDF.
-- Calculadora de investimento com opção de rendimento fixo ou baseado no CDI.
-- Preferência de moeda e tema visual.
+- **Visão geral:** resumo de receitas, despesas, saldo e movimentações recentes, com gráfico mensal.
+- **Transações:** registro de receitas e despesas com descrição, valor, categoria e data.
+- **Contas:** cadastro de contas e acompanhamento de saldos.
+- **Orçamentos:** limites mensais por categoria, percentual de uso e indicação visual ao chegar no nível de alerta.
+- **Metas:** acompanhamento de valor-alvo, valor guardado e prazo.
+- **Relatórios:** resumo mensal, despesas por categoria e lista de transações, com exportação para CSV ou PDF.
+- **Calculadora:** simulação de investimento com taxa mensal fixa ou percentual do CDI.
+- **Configurações:** dados do perfil, moeda de exibição, tema e opção de apagar os dados da conta.
+- **Acesso:** cadastro, login, recuperação e redefinição de senha.
 
 ## Tecnologias
 
-- HTML, CSS e JavaScript com módulos ES.
-- Supabase Auth e Supabase Database.
+- HTML e CSS.
+- JavaScript com módulos ES.
+- Supabase Auth para contas de usuário.
+- Supabase Database com PostgreSQL e Row Level Security (RLS).
 - API de séries temporais do Banco Central para consultar o CDI.
-- Google Fonts.
 
-## Configuração do Supabase
+## Organização dos dados
 
-1. Crie um projeto no Supabase.
-2. Abra o **SQL Editor** do projeto e execute o conteúdo de [`supabase_schema.sql`](supabase_schema.sql). O script cria as tabelas e habilita políticas de Row Level Security (RLS) para os dados de cada usuário.
-3. Abra `js/supabase.js` e configure a URL do projeto e a chave pública `sb_publishable` (ou a chave pública `anon` do projeto, se esse for o tipo disponibilizado).
-4. No Supabase, abra **Authentication → URL Configuration** e configure a URL pública do site. Inclua também a URL da página `novaSenha.html` na lista de redirecionamentos permitidos para recuperação de senha.
-5. Se a URL de publicação for diferente da configurada atualmente em `js/recuperarSenha.js`, atualize o `redirectTo` para apontar para a página `novaSenha.html` do seu site.
+O banco usa as tabelas `transacoes`, `contas`, `orcamentos` e `metas`. Cada registro pertence a um usuário por meio de `user_id`. As políticas RLS definidas em [`supabase_schema.sql`](supabase_schema.sql) restringem a leitura e as alterações aos dados do usuário autenticado.
 
-## Executar localmente
+As transações são guardadas individualmente com uma data. A visão geral, os orçamentos e os relatórios filtram esses registros por mês quando precisam calcular totais; não existe uma tabela separada para cada mês.
 
-Como o projeto usa módulos JavaScript, abra a pasta por um servidor HTTP local, como a extensão **Live Server** do Visual Studio Code. Inicie o servidor na raiz do projeto e abra a página `index.html` pelo endereço local que ele fornecer. Abrir o HTML diretamente como arquivo (`file://`) pode impedir que os módulos e as chamadas ao Supabase funcionem.
-
-## Publicar no GitHub Pages
-
-1. Envie os arquivos do projeto para um repositório GitHub.
-2. Nas configurações do repositório, habilite **GitHub Pages** e escolha a branch e a pasta que contêm os arquivos do site.
-3. Confirme que a URL pública do site e o redirecionamento de recuperação de senha estão cadastrados no Supabase.
-4. Abra o site publicado e teste cadastro, login, gravação de dados e recuperação de senha.
-
-## Segurança
-
-- A chave `sb_publishable` usada pelo navegador é pública por definição. Ela não substitui as políticas RLS: mantenha as tabelas protegidas e as políticas por usuário habilitadas.
-- Nunca publique uma chave `service_role`, uma chave `sb_secret`, senha do banco, token privado ou chave de um serviço de e-mail/IA.
-- Não coloque credenciais privadas em HTML, JavaScript do navegador, README, capturas de tela ou histórico do Git.
-- Antes de publicar, confira os arquivos staged no Git e verifique que nenhum arquivo `.env`, exportação com dados pessoais ou backup do banco será enviado.
-
-## Estrutura principal
+## Arquivos principais
 
 ```text
 .
-├── dashboard.html
-├── dashboard.css
-├── index.html
-├── criarConta.html
-├── recuperarSenha.html
-├── novaSenha.html
-├── imagens/
-├── js/
-└── supabase_schema.sql
+├── index.html              # Entrada e login
+├── dashboard.html          # Interface principal
+├── dashboard.css           # Estilos do dashboard
+├── style.css               # Estilos das telas de acesso
+├── criarConta.html         # Cadastro
+├── recuperarSenha.html     # Solicitação de recuperação de senha
+├── novaSenha.html          # Definição de nova senha
+├── imagens/                # Recursos visuais
+├── js/                     # Lógica organizada por recurso
+└── supabase_schema.sql     # Tabelas, permissões e políticas RLS
 ```
+
+## Configuração do serviço de dados
+
+O arquivo `js/supabase.js` conecta a aplicação ao projeto Supabase usando a URL do projeto e uma chave pública (`sb_publishable` ou `anon`). A chave pública é usada no navegador; as políticas RLS do banco são responsáveis por proteger os registros de cada usuário.
+
+O projeto usa módulos JavaScript e deve ser aberto por um servidor HTTP local, como o Live Server do Visual Studio Code. Abrir os arquivos diretamente pelo endereço `file://` pode impedir o carregamento dos módulos.
